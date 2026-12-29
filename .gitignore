@@ -6,3 +6,6 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 *.xcresult
+
+# Private notes and files that stay on this Mac
+/local/
