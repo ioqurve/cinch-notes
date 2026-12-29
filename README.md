@@ -1,0 +1,67 @@
+# Cinch Notes
+
+Quick notes in the macOS menu bar. Click the icon, type, click away. Everything is saved on your Mac as you write.
+
+<img src="docs/screenshot.png" width="320" alt="The Cinch Notes window, showing a list of notes">
+
+- No Dock icon, no account and no network access
+- Saves within about a second of typing, and again when you close the window or quit
+- Undo for deleted notes, until you open another note or close the window
+- Optional launch at login, in the settings menu
+
+## Shortcuts
+
+| Keys | Action |
+| --- | --- |
+| ⌘N | New note |
+| ↑ ↓, then ↩ | Choose and open a note |
+| ⌘⌫ | Delete the open note |
+| ⌫ | Delete the selected note |
+| esc | Back to the list, then close the window |
+| ⌘Q | Quit, while the window is open |
+
+## Build
+
+You need macOS 26 or later and Xcode. The project was built with Xcode 27.3 and has no dependencies.
+
+```sh
+git clone https://github.com/ioqurve/cinch-notes.git
+cd cinch-notes
+open CinchNotes.xcodeproj
+```
+
+Press ⌘R to run it. The project signs the app to run locally, so you don't need a developer account. Move the app to `/Applications` before you turn on launch at login, because macOS remembers where the app was.
+
+To run the tests or check the formatting:
+
+```sh
+xcodebuild test -project CinchNotes.xcodeproj -scheme CinchNotes -destination 'platform=macOS'
+xcrun swift-format lint --strict --recursive CinchNotes CinchNotesTests
+```
+
+## How it stays light
+
+- **Nothing loads until the first click.** Launching the app adds the icon and nothing else. The database opens with the window.
+- **Nothing runs when idle.** There are no timers. A save is scheduled only after an edit, and at most once a second.
+- **Dates are plain text.** SwiftUI's self-updating date labels would wake the CPU while the window is open.
+
+Memory, measured with a Release build on macOS 27.2 and Apple silicon:
+
+| State | Memory |
+| --- | --- |
+| Launched, not opened yet | 16 MB |
+| Used and closed, a few notes | 33 MB |
+| Used and closed, 2,000 notes | 57 MB |
+
+With the window closed, the app used about 1 ms of CPU time and woke up 2 or 3 times in 20 seconds.
+
+## Code
+
+| Path | Contents |
+| --- | --- |
+| `CinchNotes/Model` | `Note`, and `NoteStore`, the only place that changes or saves notes |
+| `CinchNotes/Views` | The window, list, editor and settings menu |
+| `CinchNotes/Support` | Launch at login and logging |
+| `CinchNotesTests` | Tests that save to a real store and read it back |
+
+The app is sandboxed. Notes are stored in `~/Library/Containers/com.ioqurve.cinch-notes`.
