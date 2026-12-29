@@ -65,3 +65,9 @@ With the window closed, the app used about 1 ms of CPU time and woke up 2 or 3 t
 | `CinchNotesTests` | Tests that save to a real store and read it back |
 
 The app is sandboxed. Notes are stored in `~/Library/Containers/com.ioqurve.cinch-notes`.
+
+## License
+
+Cinch Notes is free to use, change and share, including at work. You may not sell it, or sell a product or service whose value comes entirely or substantially from it.
+
+The full terms are in [LICENSE](LICENSE): the MIT License with the Commons Clause. That makes it source-available rather than open source.
