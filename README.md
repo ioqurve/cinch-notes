@@ -66,6 +66,12 @@ With the window closed, the app used about 1 ms of CPU time and woke up 2 or 3 t
 
 The app is sandboxed. Notes are stored in `~/Library/Containers/com.ioqurve.cinch-notes`.
 
+## Project logo
+
+`.deck/logo.png` is what Deck, our project dashboard, shows for this project. It is a copy of
+the app icon, `CinchNotes/AppIcon.icon`.
+When the app icon changes, update `.deck/logo.png` in the same change: export it from Icon Composer as a square PNG, 512 by 512 pixels.
+
 ## License
 
 Cinch Notes is free to use, change and share, including at work. You may not sell it, or sell a product or service whose value comes entirely or substantially from it.
