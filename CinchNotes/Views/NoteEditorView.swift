@@ -18,12 +18,13 @@ struct NoteEditorView: View {
                     .help("Delete Note (⌘⌫)")
                 NewNoteButton()
             }
-            TextEditor(text: text)
-                .font(.body)
-                .scrollContentBackground(.hidden)
-                .padding(.horizontal, 11)
-                .focused($isFocused)
-                .accessibilityLabel("Note")
+            MarkdownEditor(
+                text: note.text,
+                onChange: { store.updateText(of: note, to: $0) },
+                onExit: store.closeNote
+            )
+            .padding(.horizontal, 11)
+            .focused($isFocused)
         }
         .task {
             // A clicked button lets go of the focus only after the view it opened has appeared.
@@ -31,13 +32,5 @@ struct NoteEditorView: View {
             isFocused = true
         }
         .onExitCommand(perform: store.closeNote)
-    }
-
-    private var text: Binding<String> {
-        Binding {
-            note.text
-        } set: {
-            store.updateText(of: note, to: $0)
-        }
     }
 }

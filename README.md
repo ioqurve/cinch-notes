@@ -6,8 +6,20 @@ Quick notes in the macOS menu bar. Click the icon, type, click away. Everything 
 
 - No Dock icon, no account and no network access
 - Saves within about a second of typing, and again when you close the window or quit
+- Markdown styled as you type: headings, bold, lists and checkboxes you can click
 - Undo for deleted notes, until you open another note or close the window
 - Optional launch at login, in the settings menu
+
+## Markdown
+
+| Type | To get |
+| --- | --- |
+| `# `, `## ` or `### ` | A heading |
+| `**text**` | Bold |
+| `- ` | A list item |
+| `- [ ] ` | A checkbox. Click it to tick it |
+
+The symbols stay visible but faint, and notes are saved as the plain text you typed. In a list, ↩ starts the next item, and ↩ on an empty item ends the list.
 
 ## Shortcuts
 
@@ -43,6 +55,7 @@ xcrun swift-format lint --strict --recursive CinchNotes CinchNotesTests
 
 - **Nothing loads until the first click.** Launching the app adds the icon and nothing else. The database opens with the window.
 - **Nothing runs when idle.** There are no timers. A save is scheduled only after an edit, and at most once a second.
+- **Only the edited lines are restyled.** A whole note is styled once, when you open it. There is no Markdown library or web view.
 - **Dates are plain text.** SwiftUI's self-updating date labels would wake the CPU while the window is open.
 
 Memory, measured with a Release build on macOS 27.2 and Apple silicon:
@@ -61,7 +74,7 @@ With the window closed, the app used about 1 ms of CPU time and woke up 2 or 3 t
 | --- | --- |
 | `CinchNotes/Model` | `Note`, and `NoteStore`, the only place that changes or saves notes |
 | `CinchNotes/Views` | The window, list, editor and settings menu |
-| `CinchNotes/Support` | Launch at login and logging |
+| `CinchNotes/Support` | Markdown, launch at login and logging |
 | `CinchNotesTests` | Tests that save to a real store and read it back |
 
 The app is sandboxed. Notes are stored in `~/Library/Containers/com.ioqurve.cinch-notes`.

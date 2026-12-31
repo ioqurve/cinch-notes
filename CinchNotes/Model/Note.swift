@@ -20,14 +20,15 @@ extension Note {
         var preview: String
     }
 
-    /// The first two non-blank lines. Reads only the start of the text, so long notes stay cheap to list.
+    /// The first two non-blank lines, without Markdown symbols. Reads only the start of the text, so long
+    /// notes stay cheap to list.
     var summary: Summary {
         let lines =
             text
             .drop(while: \.isWhitespace)
             .prefix(300)
             .split(whereSeparator: \.isNewline)
-            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .map { Markdown.plainText(of: String($0)).trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
 
         return Summary(

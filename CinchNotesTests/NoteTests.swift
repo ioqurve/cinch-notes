@@ -11,6 +11,9 @@ struct NoteTests {
         ("Groceries\nMilk\nEggs", "Groceries", "Milk"),
         ("\n\n  Groceries  \n\n\t\n  Milk", "Groceries", "Milk"),
         ("Groceries\r\nMilk", "Groceries", "Milk"),
+        ("# Groceries\n- [ ] **Oat** milk", "Groceries", "Oat milk"),
+        ("## \n  - [x] Milk\n- Eggs", "Milk", "Eggs"),
+        ("#tag\n2 ** 3 - 1", "#tag", "2 ** 3 - 1"),
     ])
     func summaryUsesFirstTwoNonBlankLines(text: String, title: String, preview: String) {
         #expect(Note(text: text).summary == Note.Summary(title: title, preview: preview))
